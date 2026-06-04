@@ -4,8 +4,12 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 
 import pygame
 
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from constants import (SCREEN_HEIGHT, 
+                       SCREEN_WIDTH,
+                       PLAYER_RADIUS,
+                       LINE_WIDTH)
 from logger import log_state
+
 
 def main():
     pygame.init()
