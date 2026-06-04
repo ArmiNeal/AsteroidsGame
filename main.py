@@ -10,6 +10,9 @@ from logger import log_state
 def main():
     pygame.init()
 
+    FPS_clock = pygame.time.Clock()
+    dt = 0.0
+
     #creates object 'screen'
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -21,9 +24,14 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-                
+        
         screen.fill("black")
         pygame.display.flip()
+
+        dt = FPS_clock.tick(60) / 1000
+        
+
+    
 
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
