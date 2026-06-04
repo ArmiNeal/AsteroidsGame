@@ -17,6 +17,7 @@ def main():
     while True:
         log_state()
 
+        #creates ability to exit from game
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
