@@ -1,4 +1,5 @@
 import os
+import sys
 
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 
@@ -8,10 +9,11 @@ from constants import (
     SCREEN_HEIGHT, 
     SCREEN_WIDTH
     )
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from circleshape import *
 
 
 def main():
@@ -50,6 +52,13 @@ def main():
         screen.fill("black")
         
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
 
         for thing in drawable:
             thing.draw(screen)
