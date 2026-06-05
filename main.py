@@ -15,10 +15,25 @@ def main():
 
     FPS_clock = pygame.time.Clock()
     dt = 0.0
+    #holds all objects that can be updated THESE ARE LIKE LISTS
+    updatable = pygame.sprite.Group()
+    #holds all objects that can be drawn THESE ARE LIKE LISTS
+    drawable = pygame.sprite.Group()
 
-    #creates object 'screen'
+    #creates objects
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    
+    Player.containers = (updatable, drawable)
+    #creates player object
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
+    
+    
+    
+    
+    #adds Player class
+    
+
     #creates infinite loop to display a black screen
     while True:
         log_state()
@@ -28,9 +43,17 @@ def main():
             if event.type == pygame.QUIT:
                 return
         
+        #creates screen background color
+        
         screen.fill("black")
-        player.draw(screen)
-        player.update(dt)
+        
+        updatable.update(dt)
+
+        for thing in drawable:
+            thing.draw(screen)
+        
+        
+        
         pygame.display.flip()
 
         dt = FPS_clock.tick(60) / 1000
