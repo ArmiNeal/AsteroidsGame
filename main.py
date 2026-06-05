@@ -4,10 +4,14 @@ os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'
 
 import pygame
 
-from constants import (SCREEN_HEIGHT, 
-                       SCREEN_WIDTH)
+from constants import (
+    SCREEN_HEIGHT, 
+    SCREEN_WIDTH
+    )
 from logger import log_state
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 
 def main():
@@ -19,20 +23,19 @@ def main():
     updatable = pygame.sprite.Group()
     #holds all objects that can be drawn THESE ARE LIKE LISTS
     drawable = pygame.sprite.Group()
-
-    #creates objects
+    #holds all asteroids
+    asteroids = pygame.sprite.Group()
+    #creates screen
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     
     Player.containers = (updatable, drawable)
-    #creates player object
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable)
 
-    
-    
-    
-    
-    #adds Player class
-    
+    #creates objects
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    asteroid_field = AsteroidField()
+
 
     #creates infinite loop to display a black screen
     while True:
@@ -44,15 +47,12 @@ def main():
                 return
         
         #creates screen background color
-        
         screen.fill("black")
         
         updatable.update(dt)
 
         for thing in drawable:
             thing.draw(screen)
-        
-        
         
         pygame.display.flip()
 
