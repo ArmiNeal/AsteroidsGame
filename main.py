@@ -44,7 +44,7 @@ def main():
     asteroid_field = AsteroidField()
 
 
-    #creates infinite loop to display a black screen
+    #creates infinite loop for game loop
     while True:
         log_state()
 
