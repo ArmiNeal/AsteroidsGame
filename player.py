@@ -6,7 +6,8 @@ from constants import (PLAYER_RADIUS,
                        PLAYER_TURN_SPEED,
                        PLAYER_SPEED,
                        PLAYER_SHOOT_SPEED,
-                       SHOT_RADIUS
+                       SHOT_RADIUS,
+                       PLAYER_SHOOT_COOLDOWN_SECONDS
                        )
 from shot import Shot
 
@@ -14,6 +15,7 @@ class Player(CircleShape):
     def __init__(self, x: int, y: int) -> None:
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
+        self.timer = 0
     
     def triangle(self) -> list[pygame.Vector2]:
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -45,7 +47,12 @@ class Player(CircleShape):
             self.move(-dt)
 
         if keys[pygame.K_SPACE]:
-            self.shoot()
+            if self.timer > 0:
+                self.timer -= dt
+            else:
+                self.timer = PLAYER_SHOOT_COOLDOWN_SECONDS    
+                self.shoot()
+            
 
     def move(self, dt: float) -> None:
         unit_vector = pygame.Vector2(0,1)
@@ -57,11 +64,10 @@ class Player(CircleShape):
         #this creates my bullet(Shot)
         #When dealing with vectors, you need to split them up for params
         bullet = Shot(self.position.x, self.position.y)
-        #this sets bullet starting point
-        bullet_position = pygame.Vector2(self.position)
         #this sets the bullet direction
         bullet_rotate = pygame.Vector2(0,1)
-        #this sets the bullet direction to follow the player
+        #this orients the bullet direction to match the player direction
         bullet_rotate_direction = bullet_rotate.rotate(self.rotation)
         #this shoots it out
         bullet.velocity = bullet_rotate_direction * PLAYER_SHOOT_SPEED
+
